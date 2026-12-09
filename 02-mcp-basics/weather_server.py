@@ -32,5 +32,21 @@ def get_weather(city: str) -> str:
     return f"{city}: {_MOCK_DB.get(city, '28°C, không có dữ liệu chi tiết')}"
 
 
+_MOCK_FORECAST = {
+    "Hanoi": ["29°C, trời mưa", "28°C, mưa nhẹ", "30°C, nhiều mây"],
+    "Haiphong": ["33°C, mưa rào", "32°C, có mưa", "31°C, nhiều mây"],
+    "Danang": ["30°C, nhiều mây", "31°C, nắng nhẹ", "32°C, nắng"],
+}
+
+
+@mcp.tool()
+def get_forecast(city: str, days: int = 3) -> str:
+    """Dự báo thời tiết của một thành phố trong những ngày tới (tối đa 3 ngày)."""
+    days = max(1, min(days, 3))
+    data = _MOCK_FORECAST.get(city, ["28°C, không có dữ liệu chi tiết"] * 3)
+    lines = [f"Ngày +{i + 1}: {data[i]}" for i in range(days)]
+    return f"Dự báo {days} ngày cho {city}:\n" + "\n".join(lines)
+
+
 if __name__ == "__main__":
     mcp.run()  # mặc định chạy qua stdio
